@@ -77,17 +77,31 @@ export function renderBoard(root) {
   const list = visibleDeals();
   const trueCount = deals.filter((d) => verdict(d).tier === "true").length;
   const avg = Math.round(deals.reduce((s, d) => s + discountPct(d), 0) / deals.length);
+  const totalSave = deals.reduce((s, d) => s + savings(d), 0);
+  const top = list[0];
+  const topHtml = top
+    ? `<a class="feature" href="#/deal/${top.id}" aria-label="Top deal: ${esc(top.title)} at ${top.store}">
+      <span class="feature-text">
+        <span class="feature-eyebrow">Top deal on this board · ${top.store}</span>
+        <span class="feature-title">${esc(top.title)}</span>
+        <span class="feature-prices"><span class="sale">${money(top.price)}</span><span class="was">${money(top.was)}</span><span class="off">−${discountPct(top)}%</span><span class="save">Save ${money(savings(top))}</span></span>
+      </span>
+      <span class="feature-go">View deal →</span>
+    </a>`
+    : "";
   root.innerHTML = `
     <section class="hero">
       <p class="eyebrow">Black Friday · Nov 27–30, 2026</p>
       <h1>Real deals, checked today.</h1>
-      <p class="lede">Every price below was checked on ${CHECKED_LABEL} at the store or in a deals roundup dated this week. Nothing here is a guess, a placeholder, or last year's sale — and the badge on each deal says honestly whether it is a true low or just a routine cut.</p>
+      <p class="lede">Every price checked Nov 27, 2026 at its store. Each badge says honestly if it is a true low.</p>
       <dl class="stats">
         <div><dt>Deals</dt><dd>${deals.length}</dd></div>
         <div><dt>Stores</dt><dd>${STORES.length}</dd></div>
         <div><dt>True deals</dt><dd>${trueCount}</dd></div>
         <div><dt>Average cut</dt><dd>${avg}%</dd></div>
+        <div><dt>Total saved</dt><dd>$${totalSave.toLocaleString("en-US")}</dd></div>
       </dl>
+      ${topHtml}
     </section>
     <section class="controls" aria-label="Search and filter deals">
       <label class="search"><span>Search</span><input id="q" type="search" placeholder="Try “AirPods”, “TV”, “Dyson”… " value="${esc(state.query)}" autocomplete="off"></label>
