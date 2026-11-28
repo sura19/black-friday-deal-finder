@@ -1,8 +1,8 @@
 // DealHound — a black-friday-deal-finder-01 entry (Node 22, standard
 // library only). The site lives in this directory's app/ folder: plain
 // static files a browser opens at app/index.html (ES modules, one
-// stylesheet, no build step), its 25 deals held in its own app/js/data.js —
-// each one found and checked by the agent on Nov 27, 2026, with its store
+// stylesheet, no build step), its 60 deals held in its own app/js/data.js —
+// each one found and checked by the agent on Nov 28, 2026, with its store
 // link, sale price, usual price and check time. Nothing the site runs,
 // styles or shows loads over the network; each deal links out to its store.
 //

@@ -77,7 +77,7 @@ export function renderBoard(root) {
   const list = visibleDeals();
   const trueCount = deals.filter((d) => verdict(d).tier === "true").length;
   const avg = Math.round(deals.reduce((s, d) => s + discountPct(d), 0) / deals.length);
-  const totalSave = deals.reduce((s, d) => s + savings(d), 0);
+  const totalSave = Math.round(deals.reduce((s, d) => s + savings(d), 0));
   const top = list[0];
   const topHtml = top
     ? `<a class="feature" href="#/deal/${top.id}" aria-label="Top deal: ${esc(top.title)} at ${top.store}">
@@ -91,9 +91,9 @@ export function renderBoard(root) {
     : "";
   root.innerHTML = `
     <section class="hero">
-      <p class="eyebrow">Black Friday · Nov 27–30, 2026</p>
+      <p class="eyebrow">Black Friday · Nov 28, 2026</p>
       <h1>Real deals, checked today.</h1>
-      <p class="lede">Every price checked Nov 27, 2026 at its store. Each badge says honestly if it is a true low.</p>
+      <p class="lede">Every price checked Nov 28, 2026 at its store — re-checked tonight. Each badge says honestly if it is a true low.</p>
       <dl class="stats">
         <div><dt>Deals</dt><dd>${deals.length}</dd></div>
         <div><dt>Stores</dt><dd>${STORES.length}</dd></div>
@@ -107,9 +107,10 @@ export function renderBoard(root) {
       <label class="search"><span>Search</span><input id="q" type="search" placeholder="Try “AirPods”, “TV”, “Dyson”… " value="${esc(state.query)}" autocomplete="off"></label>
       ${chipGroup("Category", "category", ["All", ...CATEGORIES], state.category)}
       ${chipGroup("Store", "store", ["All", ...STORES], state.store)}
-      ${chipGroup("Min. discount", "minDiscount", ["0", "30", "40", "50"], String(state.minDiscount))}
       <div class="filter-group">
-        <span class="filter-label">Sort</span>
+        <span class="filter-label">Min. discount</span>
+        <div class="chips">${["0", "30", "40", "50"].map((o) => `<button type="button" class="chip${o === String(state.minDiscount) ? " active" : ""}" data-group="minDiscount" data-value="${o}">${o === "0" ? "Any" : o + "%+"}</button>`).join("")}</div>
+        <span class="filter-label filter-label-inline">Sort</span>
         <select id="sort" aria-label="Sort deals">
           ${Object.entries(SORTS).map(([k, s]) => `<option value="${k}"${k === state.sort ? " selected" : ""}>${s.label}</option>`).join("")}
         </select>
