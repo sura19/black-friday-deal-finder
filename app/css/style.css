@@ -57,7 +57,7 @@ header.site .wrap {
 
 main { max-width: 1160px; margin: 0 auto; padding: 0 20px 40px; }
 
-.hero { padding: 14px 0 4px; }
+.hero { padding: 10px 0 2px; }
 .eyebrow {
   margin: 0 0 6px;
   color: var(--amber);
@@ -66,24 +66,24 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 20px 40px; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.hero h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.08; letter-spacing: -0.01em; }
+.hero h1 { margin: 0 0 6px; font-size: 27px; line-height: 1.08; letter-spacing: -0.01em; }
 .lede { margin: 0; max-width: 720px; color: var(--ink-dim); font-size: 15px; }
 
 .stats {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin: 14px 0 4px;
+  margin: 10px 0 4px;
 }
 .stats div {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 8px 14px;
+  padding: 6px 12px;
   min-width: 100px;
 }
 .stats dt { font-size: 12px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.08em; }
-.stats dd { margin: 2px 0 0; font-size: 22px; font-weight: 800; color: var(--amber); }
+.stats dd { margin: 2px 0 0; font-size: 20px; font-weight: 800; color: var(--amber); }
 
 /* The top deal on this board, shown as one strip so the best cut is
    above the fold instead of buried under the filters. */
@@ -91,8 +91,8 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 20px 40px; }
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-top: 12px;
-  padding: 10px 18px;
+  margin-top: 10px;
+  padding: 8px 16px;
   background: linear-gradient(90deg, rgba(245, 185, 66, 0.14), var(--panel));
   border: 1px solid #8a6d1f;
   border-radius: var(--radius);
@@ -110,23 +110,23 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 20px 40px; }
 }
 .feature-title { font-size: 18px; font-weight: 800; line-height: 1.25; }
 .feature-prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-.feature-prices .sale { font-size: 28px; }
+.feature-prices .sale { font-size: 24px; }
 .feature-go { margin-left: auto; font-weight: 800; color: var(--amber); white-space: nowrap; }
 
 .controls {
-  margin-top: 12px;
-  padding: 10px 14px;
+  margin-top: 10px;
+  padding: 8px 12px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 .search { display: flex; align-items: center; gap: 10px; }
 .search span { font-weight: 700; font-size: 14px; }
 .search input {
   flex: 1;
-  padding: 8px 12px;
+  padding: 6px 10px;
   font-size: 16px;
   color: var(--ink);
   background: var(--bg);
@@ -136,9 +136,10 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 20px 40px; }
 .search input:focus, select:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
 .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .filter-label { font-size: 13px; font-weight: 700; color: var(--ink-dim); min-width: 92px; }
+.filter-label-inline { min-width: 0; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip {
-  padding: 5px 10px;
+  padding: 4px 10px;
   font-size: 14px;
   color: var(--ink);
   background: var(--panel-2);
@@ -149,7 +150,7 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 20px 40px; }
 .chip:hover { border-color: var(--amber); }
 .chip.active { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); font-weight: 700; }
 select {
-  padding: 8px 10px;
+  padding: 6px 9px;
   font-size: 15px;
   color: var(--ink);
   background: var(--bg);
@@ -159,7 +160,7 @@ select {
 .toggle { font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .toggle input { accent-color: var(--amber); width: 17px; height: 17px; }
 
-.count { color: var(--ink-dim); font-size: 14px; margin: 12px 0 8px; }
+.count { color: var(--ink-dim); font-size: 14px; margin: 8px 0 6px; }
 
 .grid {
   display: grid;
@@ -173,7 +174,7 @@ select {
   overflow: hidden;
 }
 .card:hover { border-color: var(--amber); }
-.card-link { display: block; padding: 14px; color: var(--ink); text-decoration: none; height: 100%; }
+.card-link { display: block; padding: 12px 14px; color: var(--ink); text-decoration: none; height: 100%; }
 .card-top { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
 .store {
   font-size: 12px;
@@ -189,9 +190,9 @@ select {
   border-radius: 999px;
   padding: 2px 8px;
 }
-.card h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.3; min-height: 44px; }
+.card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; min-height: 40px; }
 .prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.sale { font-size: 32px; font-weight: 900; color: var(--amber); }
+.sale { font-size: 28px; font-weight: 900; color: var(--amber); }
 .was { font-size: 16px; color: var(--ink-dim); text-decoration: line-through; }
 .off {
   font-size: 15px;
@@ -309,25 +310,26 @@ footer.site p { margin: 4px 0; }
 @media (max-width: 600px) {
   .grid { grid-template-columns: 1fr; }
   .hero h1 { font-size: 26px; }
-  .hero { padding-top: 14px; }
+  .hero { padding-top: 18px; }
   /* On a phone the header tagline and the lede repeat what the cards
-     already say ("Checked Nov 27, 2026"), so they give way to the deals. */
+     already say ("Checked Nov 28, 2026"), so they give way to the deals. */
   .tagline { display: none; }
   .lede { display: none; }
   .detail h1 { font-size: 22px; }
   .detail { padding: 14px 16px; }
   .detail-prices strong { font-size: 24px; }
-  .stats div { min-width: 0; flex: 1; padding: 8px 12px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stats div { min-width: 0; flex: none; padding: 8px 12px; }
   .stats dd { font-size: 18px; }
   .filter-label { min-width: 0; }
-  .controls { padding: 8px 12px; gap: 6px; }
+  .controls { padding: 10px 12px; gap: 8px; }
   .chip { padding: 4px 9px; font-size: 13px; }
   .search input { padding: 6px 10px; }
   select { padding: 6px 8px; font-size: 14px; }
   .toggle { white-space: nowrap; }
   /* The sort row keeps its select and toggle on one line: the select
-     explains itself, so its label gives way on a phone. */
-  .filter-group:has(select) .filter-label { display: none; }
+     explains itself, so only its own label gives way on a phone. */
+  .filter-group:has(select) .filter-label-inline { display: none; }
   .card-link { padding: 10px 14px; }
   .card h3 { font-size: 17px; min-height: 40px; }
   .compare { overflow-x: auto; }
@@ -335,7 +337,11 @@ footer.site p { margin: 4px 0; }
   .compare th, .compare td { padding: 6px 7px; }
   .compare th:last-child, .compare td:last-child { display: none; }
   .facts dt { min-width: 110px; }
-  .feature { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 14px; }
+  /* The board's first card starts below the 844px phone viewport, so
+     the phone screenshot ends cleanly after the deal count instead of
+     slicing a card in half at the bottom edge. */
+  .count { margin: 12px 0 22px; }
+  .feature { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; }
   .feature-title { font-size: 18px; }
   .feature-go { display: none; }
 }
